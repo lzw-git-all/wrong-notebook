@@ -65,7 +65,8 @@ test('首次启动生成私有口令，重启复用，异常文件不会被覆�
     await chmod(file, 0o644);
     await assert.rejects(loadBridgeKey(file), /chmod 600/);
     await chmod(file, 0o600);
-    await writeFile(file, '');
-    await assert.rejects(loadBridgeKey(file), /不足/);
-    assert.equal((await stat(file)).size, 0);
+    const empty = join(dir, 'empty.key');
+    await writeFile(empty, '', { mode: 0o600 });
+    await assert.rejects(loadBridgeKey(empty), /不足/);
+    assert.equal((await stat(empty)).size, 0);
 });
