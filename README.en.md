@@ -158,6 +158,7 @@ Practice statistics show total practice, accuracy (correct / attempted) and acti
 ### Question content
 
 - **∑ LaTeX formulas**: formulas in questions, answers and analyses are rendered with KaTeX, supporting `$…$`, `$$…$$`, `\(…\)` and `\[…\]`; switch between source and preview while editing. When a formula has syntax errors, a **Fix LaTeX** button appears and AI fixes only the formula syntax.
+- **Visual formula editing**: choose **Edit formula** or click a formula in the editor preview to change it with a math keyboard. MathLive loads on demand from the app without an external service.
 - **📝 Regenerate the solution**: **Regenerate full solution** on the details page asks AI to rewrite the answer and analysis (with confirmation before overwriting); knowledge points and the cause of the mistake stay unchanged.
 - **🧭 Question-type-specific explanations**: when you regenerate a solution, the app loads a teaching pattern for the recognized subject and question type (covering math calculations, math solutions, English reading comprehension, etc., falling back to general rules when unmatched); administrators can customize and edit teaching rules per question type in settings.
 - **🏷️ Custom question types**: Settings → General → Question types adds custom types (Chinese name, optional English name, AI instructions) with rename, deactivate, reactivate and delete. Active types appear in recognition, regeneration, re-tagging, question filters, exam creation, exam grouping and import drafts; AI classifies by name and instructions while built-in types stay unchanged. Deactivating or deleting only removes future options and old questions keep their key; backups preserve custom types from format version 24.
@@ -438,6 +439,8 @@ The official Chinese model channels call each vendor's OpenAI-compatible API, so
 
 > **Compatible APIs**: in Settings → AI Provider, select “OpenAI / Compatible” for Chat Completions, “OpenAI Responses API (compatible)” for Responses, or “Anthropic / Compatible” for Anthropic Messages. For a Responses gateway, enter its base URL (for example, `https://api.example.com/v1`); the app appends `/responses`. Enter the provider's full model ID and choose a model that accepts images if you need image recognition. Thinking output from reasoning models is ignored.
 
+> **OpenCode Go**: in Settings → AI Provider, select “OpenAI / Compatible”, set Base URL to the OpenCode Go gateway (for example, `https://opencode.ai/zen/go/v1`), and enter a full model ID supported by the gateway. When the base URL contains `opencode.ai`, the app automatically sends a process-stable `x-opencode-session` header; the gateway returns 400 when the header is missing.
+
 > **Local Ollama**: pull a vision-capable model first (for example `ollama pull qwen3-vl:8b`), then choose Ollama under **Settings → AI Provider**; leave the model empty to use the default. The app calls it from the server, so under Docker `localhost` points at the container: set the base URL to the host's LAN address (for example `http://192.168.1.10:11434/v1`) and set `OLLAMA_HOST=0.0.0.0` so Ollama listens beyond localhost. Smaller models recognize faster, but accuracy depends on the chosen model's vision ability.
 
 #### MiniMax Code OAuth
@@ -547,6 +550,7 @@ The most common variables are below; see the collapsed table and [`.env.example`
 | `LOG_LEVEL` | Log level | `debug` in development / `info` in production | `trace`, `debug`, `info`, `warn`, `error` or `fatal`; see [LOGGING_GUIDE.md](doc/LOGGING_GUIDE.md) (Chinese) |
 | `DEBUG_DB` | SQL logs | `false` | When `true`, logs database queries |
 | `HTTP_PROXY` / `HTTPS_PROXY` | Proxy | None | Proxy for requests to AI services |
+| `NO_PROXY` / `no_proxy` | Additional proxy exclusions | Always bypass `localhost`, `127.0.0.1`, `[::1]` | Comma-separated hosts such as `ai.lan,example.org:11434`. Lowercase takes precedence. Use `*` to bypass all proxies. |
 | `TELEMETRY_DISABLED` | Disable anonymous telemetry | `false` | When `true`, forces local recording, error reporting and forwarding off and makes the settings read-only; suitable for demo sites and restricted networks |
 | `UPDATE_CHECK_DISABLED` | Disable update checks | `false` | Set to `true` to disable admin update notifications in the dashboard and About tab (useful for hosted, demo, or air-gapped deployments) |
 | `ALLOW_REGISTRATION` | Allow sign-ups | `false` | When `true`, registration is open by default; the switch saved by an admin under **Settings → User Management** takes precedence |

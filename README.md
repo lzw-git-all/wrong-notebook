@@ -191,6 +191,7 @@
 ### 题目内容
 
 - **∑ LaTeX 公式**：题目、答案和解析中的公式用 KaTeX 显示，支持 `$…$`、`$$…$$`、`\(…\)`、`\[…\]`；编辑时可在「源代码 / 预览」之间切换。检测到公式语法错误时，详情页出现「修复 LaTeX」按钮，由 AI 只修复公式写法。
+- **可视化公式编辑**：在编辑框中点击「公式编辑」，或在预览中点选公式，用数学键盘修改。MathLive 按需从本机加载，无需连接外部服务。
 - **📝 重新生成解答**：详情页「重新生成完整解答」由 AI 重新生成答案和解析（覆盖前二次确认），知识点和错因保持不变。
 - **🧭 题型专属讲解**：重新生成解答时，系统会根据已识别的学科和题型加载对应的讲解范式（覆盖数学计算题、数学解答题和英语阅读理解等，未命中时自动使用通用规则）；管理员可在设置中自定义编辑各题型的讲解规则。
 - **🏷️ 自定义题型**：设置 → 通用 → 题型管理可新增自定义题型（中文名、可选英文名、适用学科、AI 讲解说明），支持按适用学科过滤（通用 + 本科目）以及改名、停用、启用和删除。启用后出现在识别、重解、重标注、错题筛选、组卷、试卷分组与导入草稿的题型选项中；AI 按名称和说明判断题型，内置题型保持不变。停用或删除只影响后续选项，旧题仍显示原 key；题型从备份第 24 版起随导出导入还原。
@@ -469,6 +470,8 @@ GeoGebra 的文字、不等式和标签参数按共用命令清单校验，重�
 
 > **兼容接口**：在「设置 → AI 设置」中，Chat Completions 服务选择「OpenAI / Compatible」，Responses 服务选择「OpenAI Responses API（通用）」，Anthropic Messages 服务选择「Anthropic / Compatible」。Responses 渠道可把 Base URL 改为网关地址（如 `https://api.example.com/v1`），应用会拼接 `/responses`。模型填写对应服务的完整 ID；识图需要支持图片输入的模型。推理模型返回的思考内容会被自动忽略。
 
+> **OpenCode Go**：在「设置 → AI 设置」中选择「OpenAI / Compatible」，Base URL 填 OpenCode Go 网关地址（如 `https://opencode.ai/zen/go/v1`），模型填网关支持的完整模型 ID。应用识别到 `opencode.ai` 域名后会自动附带进程内稳定的 `x-opencode-session` 请求头，缺少该请求头时网关会返回 400。
+
 > **本地 Ollama**：先在 Ollama 中拉取支持图片输入的模型（如 `ollama pull qwen3-vl:8b`），再在「设置 → AI 设置」选择 Ollama，模型留空即用默认值。应用在服务端发起调用，Docker 部署时 `localhost` 指向容器，Base URL 要填宿主机的局域网地址（如 `http://192.168.1.10:11434/v1`）；Ollama 默认只监听本机时，需设置 `OLLAMA_HOST=0.0.0.0` 允许局域网访问。模型越小识别越快，但准确率取决于所选模型的视觉能力。
 
 #### MiniMax Code OAuth
@@ -578,6 +581,7 @@ GeoGebra 的文字、不等式和标签参数按共用命令清单校验，重�
 | `LOG_LEVEL` | 日志级别 | 开发 `debug` / 生产 `info` | 可选 `trace`、`debug`、`info`、`warn`、`error`、`fatal`，详见 [日志指南](doc/LOGGING_GUIDE.md) |
 | `DEBUG_DB` | SQL 日志 | `false` | 为 `true` 时输出数据库查询日志 |
 | `HTTP_PROXY` / `HTTPS_PROXY` | 代理 | 无 | 访问 AI 服务时使用的代理 |
+| `NO_PROXY` / `no_proxy` | 额外直连地址 | 默认直连 `localhost`、`127.0.0.1`、`[::1]` | 逗号分隔，如 `ai.lan,example.org:11434`。小写优先，`*` 全部直连 |
 | `TELEMETRY_DISABLED` | 关闭匿名遥测 | `false` | 为 `true` 时强制关闭本地记录、错误回报与外发，设置界面只读，适合演示站和内网合规场景 |
 | `UPDATE_CHECK_DISABLED` | 关闭新版本提醒 | `false` | 为 `true` 时关闭管理后台与「关于」页的新版本检测（适合云端版、演示站和离线内网） |
 | `ALLOW_REGISTRATION` | 允许注册 | `false` | 为 `true` 时默认开放注册；管理员在「设置 → 用户管理」中保存的开关优先 |
